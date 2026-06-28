@@ -1,0 +1,226 @@
+/* Paleta de Cores Voltada à Ecologia */
+:root {
+    --primary-color: #2e7d32; 
+    --primary-light: #4caf50;
+    --dark-color: #212121;
+    --light-color: #f5f5f5;
+    --white: #ffffff;
+    --gray: #757575;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header e Menu de Navegação */
+header {
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-left: 20px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    margin-right: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    margin-right: 20px;
+}
+
+/* Hero Banner (Página Inicial) */
+.hero {
+    background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(33, 33, 33, 0.9)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3') center/cover;
+    color: var(--white);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+.hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+.social-project {
+    background-color: var(--white);
+    padding: 30px;
+    border-left: 6px solid var(--primary-color);
+    margin-top: 40px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.social-project h3, h2 {
+    margin-bottom: 15px;
+}
+
+/* Abas de Tecnologia */
+.tech-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.tab-btn {
+    background-color: var(--white);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.tech-card {
+    display: none;
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    animation: smoothDisplay 0.4s ease;
+}
+
+.tech-card.active { display: block; }
+.tech-card h3 { margin-bottom: 15px; color: var(--primary-color); }
+
+.components-box {
+    margin-top: 25px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px dashed #bbb;
+}
+.components-box ul { margin-left: 20px; margin-top: 10px; }
+
+@keyframes smoothDisplay {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Portfólio (GitHub Card) */
+.github-card {
+    background-color: var(--white);
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.btn:hover { background-color: var(--primary-light); }
+
+/* Layout de Contato e Escola */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.contact-info, .school-info {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.contact-info p, .school-info p { margin: 15px 0; }
+.contact-info i, .school-info i { color: var(--primary-color); margin-right: 10px; }
+
+/* Rodapé */
+footer {
+    background-color: var(--dark-color);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: auto;
+}
+
+/* REGRAS DE RESPONSIVIDADE (Celulares e Tablets) */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 25px;
+        gap: 20px;
+    }
+
+    nav.open { display: flex; }
+    .nav-link { padding-bottom: 5px; }
+    .info-grid { grid-template-columns: 1fr; gap: 20px; }
+    .tech-tabs { flex-direction: column; }
+    .tab-btn { width: 100%; text-align: left; }
+}
